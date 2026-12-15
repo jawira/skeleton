@@ -24,8 +24,10 @@ $rules = [
     ],
   ],
 ];
-$finder = Finder::create()->in([__DIR__ . '/src', __DIR__ . '/tests'])->name('*.php');
-
+$finder = Finder::create()
+  ->in([__DIR__.'/src', __DIR__.'/tests'])
+  ->append([__FILE__])
+;
 
 return (new Config())
   ->setHideProgress(true)
@@ -33,4 +35,5 @@ return (new Config())
   ->setIndent('  ')
   ->setFinder($finder)
   ->registerCustomFixers([new AnnotationUpdater()])
-  ->setRules($rules);
+  ->setRules($rules)
+;
